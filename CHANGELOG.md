@@ -24,6 +24,10 @@ Categories, defined in [changemap.json](.github/clq/changemap.json):
 
 - The optional `role_suffix` input is appended verbatim to `aws_role` when the role comes from the locator file.
 
+### Fixed
+
+- Bump `actions/checkout` from 6 to 7
+
 ## [1.1.0] - 2026-01-19
 
 ### Added
