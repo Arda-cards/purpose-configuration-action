@@ -19,6 +19,9 @@ The resource designated by the `locator_url` is in the properties format, keys a
 
 See [action.yaml](action.yaml).
 
+The optional `role_suffix` input is appended verbatim to `aws_role` when the role comes from the locator file.
+For example, `role_suffix: "-deploy"` turns `role/team` into `role/team-deploy`. A directly supplied `aws_role` stays unchanged.
+
 ## Usage
 
 ```yaml

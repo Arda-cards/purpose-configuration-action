@@ -18,6 +18,12 @@ Categories, defined in [changemap.json](.github/clq/changemap.json):
   - `Fixed` for any bugfixes.
   - `Security` in case of vulnerabilities.
 
+## [1.2.0] - 2026-12-24
+
+### Added
+
+- The optional `role_suffix` input is appended verbatim to `aws_role` when the role comes from the locator file.
+
 ## [1.1.0] - 2026-01-19
 
 ### Added
