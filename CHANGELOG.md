@@ -27,7 +27,6 @@ Categories, defined in [changemap.json](.github/clq/changemap.json):
 ### Fixed
 
 - Bump `actions/checkout` from 6 to 7
-- Bump `Arda-cards/pull-request-setup-action` from 1 to 2
 
 ## [1.1.0] - 2026-01-19
 
