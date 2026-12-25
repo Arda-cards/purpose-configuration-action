@@ -10,6 +10,10 @@ inputs:
     description: "The AWS role for the connection"
     required: false
     default: ""
+  role_suffix:
+    description: "Suffix appended to aws_role only when read from the locator file"
+    required: false
+    default: ""
   cluster_name:
     description: "The name of the cluster"
     required: false
@@ -48,6 +52,8 @@ runs:
     - name: "Extract purpose configuration"
       id: purpose_config
       shell: bash
+      env:
+        ROLE_SUFFIX: ${{ inputs.role_suffix }}
       run: |
         [ "${RUNNER_DEBUG}" == 1 ] && set -xv
         set -u
@@ -69,7 +75,12 @@ runs:
           # $1: github variable name
           # $2: variable name in the configuration file; defaults to github's variable name 
           # $3: default for value
-          configureFrom "${1}" "$(sed -n -e "s/^${2:-$1}=//p" "${purpose_configuration}")" "${3:-}"
+          local value
+          value=$(sed -n -e "s/^${2:-$1}=//p" "${purpose_configuration}")
+          if [[ "$1" == "aws_role" && -n "$value" ]]; then
+            value+="${ROLE_SUFFIX}"
+          fi
+          configureFrom "$1" "$value" "${3:-}"
         }
         
         if [ -n "${{ inputs.locator_url }}" ] && ( [ -n "${{ inputs.aws_region }}" ] || [ -n "${{ inputs.aws_role }}" ] || [ -n "${{ inputs.cluster_name }}" ] ); then
